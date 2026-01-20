@@ -1,0 +1,89 @@
+{
+  "workflow_name": "13F Filing Analyzer",
+  "workflow_pattern": "Multiple Independent Agents",
+  "nodes": [
+    {
+      "id": "user_input",
+      "type": "Input",
+      "label": "CIK Number Input",
+      "nodeCategory": "input",
+      "position": { "x": 100, "y": 200 }
+    },
+    {
+      "id": "data_retrieval_agent",
+      "type": "Agent",
+      "label": "13F Data Retrieval Agent",
+      "nodeCategory": "agent",
+      "agent_id": "696fbeb61d92f5e2dd2278c8",
+      "position": { "x": 350, "y": 200 }
+    },
+    {
+      "id": "human_review",
+      "type": "Conditional",
+      "label": "Human Review",
+      "nodeCategory": "conditional",
+      "position": { "x": 600, "y": 200 }
+    },
+    {
+      "id": "chart_generation_agent",
+      "type": "Agent",
+      "label": "Chart Generation Agent",
+      "nodeCategory": "agent",
+      "agent_id": "696fbed51d92f5e2dd2278cc",
+      "position": { "x": 850, "y": 200 }
+    },
+    {
+      "id": "output_node",
+      "type": "Output",
+      "label": "Visualizations Output",
+      "nodeCategory": "end",
+      "position": { "x": 1100, "y": 200 }
+    }
+  ],
+  "edges": [
+    {
+      "source": "user_input",
+      "target": "data_retrieval_agent",
+      "label": "CIK Submission"
+    },
+    {
+      "source": "data_retrieval_agent",
+      "target": "human_review",
+      "label": "Raw Data"
+    },
+    {
+      "source": "human_review",
+      "target": "chart_generation_agent",
+      "label": "Approved Data"
+    },
+    {
+      "source": "chart_generation_agent",
+      "target": "output_node",
+      "label": "Chart Data"
+    }
+  ],
+  "agents": [
+    {
+      "name": "13F Data Retrieval Agent",
+      "agent_id": "696fbeb61d92f5e2dd2278c8",
+      "type": "Independent",
+      "description": "Fetches latest 13F filing data from SEC EDGAR using CIK number",
+      "provider": "Perplexity",
+      "model": "sonar-pro",
+      "temperature": 0.2,
+      "top_p": 1,
+      "trigger": "Fetch 13F Data button on Dashboard"
+    },
+    {
+      "name": "Chart Generation Agent",
+      "agent_id": "696fbed51d92f5e2dd2278cc",
+      "type": "Independent",
+      "description": "Processes 13F holdings data to generate visualization outputs",
+      "provider": "OpenAI",
+      "model": "gpt-4.1",
+      "temperature": 0.3,
+      "top_p": 1,
+      "trigger": "Generate Charts button on Data Review Screen"
+    }
+  ]
+}

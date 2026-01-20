@@ -1,0 +1,30 @@
+{
+  "workflow_created": true,
+  "agents": [
+    {
+      "name": "13F Data Retrieval Agent",
+      "agent_id": "696fbeb61d92f5e2dd2278c8",
+      "type": "Independent",
+      "provider": "Perplexity",
+      "model": "sonar-pro",
+      "temperature": 0.2,
+      "top_p": 1,
+      "status": "created",
+      "response_schema": "response_schemas/13f_data_retrieval_agent_response.json"
+    },
+    {
+      "name": "Chart Generation Agent",
+      "agent_id": "696fbed51d92f5e2dd2278cc",
+      "type": "Independent",
+      "provider": "OpenAI",
+      "model": "gpt-4.1",
+      "temperature": 0.3,
+      "top_p": 1,
+      "status": "created",
+      "response_schema": "response_schemas/chart_generation_agent_response.json"
+    }
+  ],
+  "workflow_pattern": "Multiple Independent Agents",
+  "total_agents": 2,
+  "created_at": "2026-01-20T00:00:00Z"
+}

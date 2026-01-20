@@ -1,0 +1,125 @@
+{
+  "agent_name": "Chart Generation Agent",
+  "agent_id": "696fbed51d92f5e2dd2278cc",
+  "test_message": "Generate chart data and metrics for this portfolio: Apple Inc. $150B (30%), Bank of America $45B (9%), Coca-Cola $25B (5%), American Express $20B (4%), Kraft Heinz $15B (3%). Total AUM: $500B, 45 holdings.",
+  "expected_purpose": "chart_generation",
+  "timestamp": "2026-01-20T17:45:08.693039",
+  "is_valid_json": true,
+  "validation_errors": [],
+  "actual_response": {
+    "status": "success",
+    "result": {
+      "top_holdings": [
+        {
+          "rank": 1,
+          "security_name": "Apple Inc.",
+          "cusip": "",
+          "market_value": 150000000000,
+          "percentage_of_portfolio": 30,
+          "shares": null
+        },
+        {
+          "rank": 2,
+          "security_name": "Bank of America",
+          "cusip": "",
+          "market_value": 45000000000,
+          "percentage_of_portfolio": 9,
+          "shares": null
+        },
+        {
+          "rank": 3,
+          "security_name": "Coca-Cola",
+          "cusip": "",
+          "market_value": 25000000000,
+          "percentage_of_portfolio": 5,
+          "shares": null
+        },
+        {
+          "rank": 4,
+          "security_name": "American Express",
+          "cusip": "",
+          "market_value": 20000000000,
+          "percentage_of_portfolio": 4,
+          "shares": null
+        },
+        {
+          "rank": 5,
+          "security_name": "Kraft Heinz",
+          "cusip": "",
+          "market_value": 15000000000,
+          "percentage_of_portfolio": 3,
+          "shares": null
+        }
+      ],
+      "concentration_metrics": {
+        "top_10_percentage": 51,
+        "top_20_percentage": null,
+        "herfindahl_index": 0.0961
+      },
+      "value_distribution": [
+        {
+          "bucket": ">$50B",
+          "count": 1,
+          "total_value": 150000000000
+        },
+        {
+          "bucket": "$20B-$50B",
+          "count": 3,
+          "total_value": 90000000000
+        },
+        {
+          "bucket": "$10B-$20B",
+          "count": 1,
+          "total_value": 15000000000
+        },
+        {
+          "bucket": "<$10B",
+          "count": 40,
+          "total_value": 245000000000
+        }
+      ],
+      "chart_data": {
+        "top_holdings_bar_chart": {
+          "labels": [
+            "Apple Inc.",
+            "Bank of America",
+            "Coca-Cola",
+            "American Express",
+            "Kraft Heinz"
+          ],
+          "values": [
+            150000000000,
+            45000000000,
+            25000000000,
+            20000000000,
+            15000000000
+          ]
+        },
+        "concentration_pie_chart": {
+          "labels": [
+            "Top 10",
+            "Top 11-20",
+            "Others"
+          ],
+          "values": [
+            51,
+            0,
+            49
+          ]
+        }
+      },
+      "summary_stats": {
+        "total_holdings": 45,
+        "total_market_value": 500000000000,
+        "average_holding_size": 11111111111.11,
+        "median_holding_size": 3333333333.33
+      }
+    },
+    "metadata": {
+      "agent_name": "Chart Generation Agent",
+      "timestamp": "2024-06-09T12:00:00Z",
+      "data_source_date": ""
+    }
+  },
+  "raw_response": "{\n  \"status\": \"success\",\n  \"result\": {\n    \"top_holdings\": [\n      {\n        \"rank\": 1,\n        \"security_name\": \"Apple Inc.\",\n        \"cusip\": \"\",\n        \"market_value\": 150000000000,\n        \"percentage_of_portfolio\": 30,\n        \"shares\": null\n      },\n      {\n        \"rank\": 2,\n        \"security_name\": \"Bank of America\",\n        \"cusip\": \"\",\n        \"market_value\": 45000000000,\n        \"percentage_of_portfolio\": 9,\n        \"shares\": null\n      },\n      {\n        \"rank\": 3,\n        \"security_name\": \"Coca-Cola\",\n        \"cusip\": \"\",\n        \"market_value\": 25000000000,\n        \"percentage_of_portfolio\": 5,\n        \"shares\": null\n      },\n      {\n        \"rank\": 4,\n        \"security_name\": \"American Express\",\n        \"cusip\": \"\",\n        \"market_value\": 20000000000,\n        \"percentage_of_portfolio\": 4,\n        \"shares\": null\n      },\n      {\n        \"rank\": 5,\n        \"security_name\": \"Kraft Heinz\",\n        \"cusip\": \"\",\n        \"market_value\": 15000000000,\n        \"percentage_of_portfolio\": 3,\n        \"shares\": null\n      }\n    ],\n    \"concentration_metrics\": {\n      \"top_10_percentage\": 51,\n      \"top_20_percentage\": null,\n      \"herfindahl_index\": 0.0961\n    },\n    \"value_distribution\": [\n      {\n        \"bucket\": \">$50B\",\n        \"count\": 1,\n        \"total_value\": 150000000000\n      },\n      {\n        \"bucket\": \"$20B-$50B\",\n        \"count\": 3,\n        \"total_value\": 90000000000\n      },\n      {\n        \"bucket\": \"$10B-$20B\",\n        \"count\": 1,\n        \"total_value\": 15000000000\n      },\n      {\n        \"bucket\": \"<$10B\",\n        \"count\": 40,\n        \"total_value\": 245000000000\n      }\n    ],\n    \"chart_data\": {\n      \"top_holdings_bar_chart\": {\n        \"labels\": [\n          \"Apple Inc.\",\n          \"Bank of America\",\n          \"Coca-Cola\",\n          \"American Express\",\n          \"Kraft Heinz\"\n        ],\n        \"values\": [\n          150000000000,\n          45000000000,\n          25000000000,\n          20000000000,\n          15000000000\n        ]\n      },\n      \"concentration_pie_chart\": {\n        \"labels\": [\n          \"Top 10\",\n          \"Top 11-20\",\n          \"Others\"\n        ],\n        \"values\": [\n          51,\n          0,\n          49\n        ]\n      }\n    },\n    \"summary_stats\": {\n      \"total_holdings\": 45,\n      \"total_market_value\": 500000000000,\n      \"average_holding_size\": 11111111111.11,\n      \"median_holding_size\": 3333333333.33\n    }\n  },\n  \"metadata\": {\n    \"agent_name\": \"Chart Generation Agent\",\n    \"timestamp\": \"2024-06-09T12:00:00Z\",\n    \"data_source_date\": \"\"\n  }\n}"
+}

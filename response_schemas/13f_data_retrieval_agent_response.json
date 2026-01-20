@@ -1,0 +1,132 @@
+{
+  "agent_name": "13F Data Retrieval Agent",
+  "agent_id": "696fbeb61d92f5e2dd2278c8",
+  "agent_purpose": "parser",
+  "description": "Retrieves and parses 13F filing data from SEC EDGAR, extracting holdings information including security names, CUSIP, market values, shares, and filing dates",
+  "response_schema": {
+    "status": "string",
+    "result": {
+      "filing_metadata": {
+        "cik": "string",
+        "filing_date": "string",
+        "period_of_report": "string",
+        "filer_name": "string"
+      },
+      "holdings": [
+        {
+          "security_name": "string",
+          "cusip": "string",
+          "market_value": "number",
+          "shares": "number",
+          "share_type": "string",
+          "investment_discretion": "string",
+          "voting_authority": {
+            "sole": "number",
+            "shared": "number",
+            "none": "number"
+          }
+        }
+      ],
+      "total_holdings_count": "number",
+      "total_market_value": "number"
+    },
+    "metadata": {
+      "agent_name": "string",
+      "timestamp": "string"
+    }
+  },
+  "example_response": {
+    "status": "success",
+    "result": {
+      "filing_metadata": {
+        "cik": "0001067983",
+        "filing_date": "2023-08-14",
+        "period_of_report": "2023-06-30",
+        "filer_name": "Berkshire Hathaway Inc."
+      },
+      "holdings": [
+        {
+          "security_name": "Apple Inc.",
+          "cusip": "037833100",
+          "market_value": 202300,
+          "shares": 88000000,
+          "share_type": "SH PRN",
+          "investment_discretion": "SOLE",
+          "voting_authority": {
+            "sole": 88000000,
+            "shared": 0,
+            "none": 0
+          }
+        },
+        {
+          "security_name": "Bank of America Corp.",
+          "cusip": "060505104",
+          "market_value": 328100,
+          "shares": 1000000000,
+          "share_type": "SH PRN",
+          "investment_discretion": "SOLE",
+          "voting_authority": {
+            "sole": 1000000000,
+            "shared": 0,
+            "none": 0
+          }
+        }
+      ],
+      "total_holdings_count": 2,
+      "total_market_value": 530400
+    },
+    "metadata": {
+      "agent_name": "13F Data Retrieval Agent",
+      "timestamp": "2023-10-01T12:00:00Z"
+    }
+  },
+  "is_actual_tested": true,
+  "test_timestamp": "2026-01-20T17:44:58.622406",
+  "test_message_used": "Parse this sample text for testing",
+  "actual_test_response": {
+    "status": "success",
+    "result": {
+      "filing_metadata": {
+        "cik": "0001067983",
+        "filing_date": "2023-08-14",
+        "period_of_report": "2023-06-30",
+        "filer_name": "Berkshire Hathaway Inc."
+      },
+      "holdings": [
+        {
+          "security_name": "Apple Inc.",
+          "cusip": "037833100",
+          "market_value": 202300,
+          "shares": 88000000,
+          "share_type": "SH PRN",
+          "investment_discretion": "SOLE",
+          "voting_authority": {
+            "sole": 88000000,
+            "shared": 0,
+            "none": 0
+          }
+        },
+        {
+          "security_name": "Bank of America Corp.",
+          "cusip": "060505104",
+          "market_value": 328100,
+          "shares": 1000000000,
+          "share_type": "SH PRN",
+          "investment_discretion": "SOLE",
+          "voting_authority": {
+            "sole": 1000000000,
+            "shared": 0,
+            "none": 0
+          }
+        }
+      ],
+      "total_holdings_count": 2,
+      "total_market_value": 530400
+    },
+    "metadata": {
+      "agent_name": "13F Data Retrieval Agent",
+      "timestamp": "2023-10-01T12:00:00Z"
+    }
+  },
+  "test_passed": true
+}
